@@ -1,0 +1,3420 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    >
+
+    <meta
+        name="description"
+        content="RoadMaster România — joc educativ pentru pregătirea examenului auto categoria B."
+    >
+
+    <meta name="theme-color" content="#070a10">
+
+    <title>RoadMaster România | Joc pentru examenul auto</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Fundal decorativ -->
+    <div class="background-effects" aria-hidden="true">
+        <div class="background-grid"></div>
+        <div class="glow glow-one"></div>
+        <div class="glow glow-two"></div>
+        <div class="glow glow-three"></div>
+    </div>
+
+
+    <!-- Notificări -->
+    <div
+        id="toastContainer"
+        class="toast-container"
+        aria-live="polite"
+        aria-atomic="true"
+    ></div>
+
+
+    <!-- Ecran de încărcare -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-content">
+
+            <div class="loading-logo">
+                <span class="logo-icon">R</span>
+            </div>
+
+            <h1>RoadMaster</h1>
+
+            <p>Pregătim traseul...</p>
+
+            <div class="loading-bar">
+                <span id="loadingProgress"></span>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- Aplicație -->
+    <div id="app" class="app">
+
+        <!-- Sidebar desktop -->
+        <aside id="sidebar" class="sidebar">
+
+            <div class="sidebar-header">
+
+                <button
+                    class="brand"
+                    type="button"
+                    data-page="homePage"
+                    aria-label="Mergi la pagina principală"
+                >
+                    <span class="brand-logo">R</span>
+
+                    <span class="brand-text">
+                        <strong>RoadMaster</strong>
+                        <small>România</small>
+                    </span>
+                </button>
+
+                <button
+                    id="closeSidebarButton"
+                    class="icon-button sidebar-close-button"
+                    type="button"
+                    aria-label="Închide meniul"
+                >
+                    <span aria-hidden="true">×</span>
+                </button>
+
+            </div>
+
+
+            <nav class="sidebar-navigation" aria-label="Navigare principală">
+
+                <p class="navigation-label">Meniu principal</p>
+
+                <button
+                    class="navigation-item active"
+                    type="button"
+                    data-page="homePage"
+                >
+                    <span class="navigation-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 10.8 12 3l9 7.8v9.7a.5.5 0 0 1-.5.5h-5.2v-6.2H8.7V21H3.5a.5.5 0 0 1-.5-.5z"/>
+                        </svg>
+                    </span>
+
+                    <span>Acasă</span>
+                </button>
+
+
+                <button
+                    class="navigation-item"
+                    type="button"
+                    data-page="learnPage"
+                >
+                    <span class="navigation-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5zm0 0v17M8 6h8M8 10h8"/>
+                        </svg>
+                    </span>
+
+                    <span>Învață</span>
+                </button>
+
+
+                <button
+                    class="navigation-item"
+                    type="button"
+                    data-page="practicePage"
+                >
+                    <span class="navigation-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M8.5 10.5h7M12 7v7M6.5 5h11l2.2 4.5L22 11v6.5A1.5 1.5 0 0 1 20.5 19H19a2 2 0 0 1-4 0H9a2 2 0 0 1-4 0H3.5A1.5 1.5 0 0 1 2 17.5V11l2.3-1.5z"/>
+                        </svg>
+                    </span>
+
+                    <span>Antrenament</span>
+                </button>
+
+
+                <button
+                    class="navigation-item"
+                    type="button"
+                    data-page="examSetupPage"
+                >
+                    <span class="navigation-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M7 3h10v3h3v15H4V6h3zm2 8 2 2 4-5M8 17h8"/>
+                        </svg>
+                    </span>
+
+                    <span>Examen</span>
+
+                    <span class="navigation-badge">26</span>
+                </button>
+
+
+                <button
+                    class="navigation-item"
+                    type="button"
+                    data-page="missionsPage"
+                >
+                    <span class="navigation-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path d="m12 3 2.6 5.3 5.9.9-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.2 5.9-.9z"/>
+                        </svg>
+                    </span>
+
+                    <span>Misiuni</span>
+                </button>
+
+
+                <button
+                    class="navigation-item"
+                    type="button"
+                    data-page="statisticsPage"
+                >
+                    <span class="navigation-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>
+                        </svg>
+                    </span>
+
+                    <span>Statistici</span>
+                </button>
+
+
+                <p class="navigation-label secondary-label">Cont</p>
+
+
+                <button
+                    class="navigation-item"
+                    type="button"
+                    data-page="profilePage"
+                >
+                    <span class="navigation-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="8" r="4"/>
+                            <path d="M4 21a8 8 0 0 1 16 0"/>
+                        </svg>
+                    </span>
+
+                    <span>Profilul meu</span>
+                </button>
+
+
+                <button
+                    class="navigation-item"
+                    type="button"
+                    data-page="settingsPage"
+                >
+                    <span class="navigation-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21h-4v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3v-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.5V3h4v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5 1h.1v4h-.1a1.7 1.7 0 0 0-1.5 1z"/>
+                        </svg>
+                    </span>
+
+                    <span>Setări</span>
+                </button>
+
+            </nav>
+
+
+            <div class="sidebar-profile">
+
+                <div class="sidebar-level">
+                    <div class="level-information">
+                        <span>Nivel <strong id="sidebarLevel">1</strong></span>
+                        <span id="sidebarXpText">0 / 500 XP</span>
+                    </div>
+
+                    <div class="progress-bar">
+                        <span id="sidebarXpBar"></span>
+                    </div>
+                </div>
+
+                <button
+                    class="mini-profile"
+                    type="button"
+                    data-page="profilePage"
+                >
+                    <span id="sidebarAvatar" class="mini-profile-avatar">O</span>
+
+                    <span class="mini-profile-information">
+                        <strong id="sidebarUsername">Ovidiu</strong>
+                        <small>Elev categoria B</small>
+                    </span>
+
+                    <span class="mini-profile-arrow" aria-hidden="true">›</span>
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- Fundal sidebar mobil -->
+        <button
+            id="sidebarOverlay"
+            class="sidebar-overlay"
+            type="button"
+            aria-label="Închide meniul"
+        ></button>
+
+
+        <!-- Conținut principal -->
+        <div class="main-layout">
+
+            <!-- Header -->
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button
+                        id="menuButton"
+                        class="icon-button menu-button"
+                        type="button"
+                        aria-label="Deschide meniul"
+                    >
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+
+                    <div class="page-title-wrapper">
+                        <p id="pageEyebrow">RoadMaster România</p>
+                        <h1 id="pageTitle">Acasă</h1>
+                    </div>
+
+                </div>
+
+
+                <div class="topbar-right">
+
+                    <div class="topbar-stat streak-stat">
+                        <span class="topbar-stat-icon">🔥</span>
+
+                        <span>
+                            <strong id="headerStreak">0</strong>
+                            <small>zile</small>
+                        </span>
+                    </div>
+
+
+                    <div class="topbar-stat xp-stat">
+                        <span class="topbar-stat-icon">⚡</span>
+
+                        <span>
+                            <strong id="headerXp">0</strong>
+                            <small>XP</small>
+                        </span>
+                    </div>
+
+
+                    <button
+                        id="soundButton"
+                        class="icon-button"
+                        type="button"
+                        aria-label="Activează sau dezactivează sunetul"
+                    >
+                        <svg class="sound-on-icon" viewBox="0 0 24 24">
+                            <path d="M4 9h4l5-4v14l-5-4H4zM17 8a6 6 0 0 1 0 8M19.5 5.5a10 10 0 0 1 0 13"/>
+                        </svg>
+
+                        <svg class="sound-off-icon" viewBox="0 0 24 24">
+                            <path d="M4 9h4l5-4v14l-5-4H4zM17 9l5 6M22 9l-5 6"/>
+                        </svg>
+                    </button>
+
+
+                    <button
+                        id="themeButton"
+                        class="icon-button"
+                        type="button"
+                        aria-label="Schimbă tema"
+                    >
+                        <svg class="moon-icon" viewBox="0 0 24 24">
+                            <path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5z"/>
+                        </svg>
+
+                        <svg class="sun-icon" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="4"/>
+                            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+                        </svg>
+                    </button>
+
+
+                    <button
+                        class="header-profile-button"
+                        type="button"
+                        data-page="profilePage"
+                        aria-label="Deschide profilul"
+                    >
+                        <span id="headerAvatar">O</span>
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- Conținut pagini -->
+            <main class="main-content">
+
+
+                <!-- ========================= -->
+                <!-- PAGINA ACASĂ -->
+                <!-- ========================= -->
+
+                <section
+                    id="homePage"
+                    class="page active-page"
+                    data-title="Acasă"
+                    data-eyebrow="RoadMaster România"
+                >
+
+                    <div class="hero-section">
+
+                        <div class="hero-content">
+
+                            <div class="hero-badge">
+                                <span class="hero-badge-dot"></span>
+                                Pregătire categoria B
+                            </div>
+
+                            <h2>
+                                Învață regulile.
+                                <span>Condu inteligent.</span>
+                            </h2>
+
+                            <p>
+                                Pregătește-te pentru examen prin întrebări,
+                                niveluri, misiuni și simulări interactive.
+                            </p>
+
+                            <div class="hero-actions">
+
+                                <button
+                                    id="continueButton"
+                                    class="primary-button large-button"
+                                    type="button"
+                                    data-page="practicePage"
+                                >
+                                    <span>Continuă antrenamentul</span>
+                                    <span class="button-arrow">→</span>
+                                </button>
+
+                                <button
+                                    class="secondary-button large-button"
+                                    type="button"
+                                    data-page="examSetupPage"
+                                >
+                                    Simulează examenul
+                                </button>
+
+                            </div>
+
+
+                            <div class="hero-mini-stats">
+
+                                <div>
+                                    <strong id="heroAccuracy">0%</strong>
+                                    <span>Acuratețe</span>
+                                </div>
+
+                                <div>
+                                    <strong id="heroQuestions">0</strong>
+                                    <span>Întrebări rezolvate</span>
+                                </div>
+
+                                <div>
+                                    <strong id="heroPassedExams">0</strong>
+                                    <span>Examene promovate</span>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="hero-visual" aria-hidden="true">
+
+                            <div class="road-scene">
+
+                                <div class="road-sky">
+                                    <span class="cloud cloud-one"></span>
+                                    <span class="cloud cloud-two"></span>
+                                </div>
+
+                                <div class="road-mountains"></div>
+
+                                <div class="road-city">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </div>
+
+                                <div class="road">
+                                    <span class="road-line road-line-one"></span>
+                                    <span class="road-line road-line-two"></span>
+                                    <span class="road-line road-line-three"></span>
+                                </div>
+
+                                <div class="traffic-sign">
+                                    <span>50</span>
+                                </div>
+
+                                <div class="car">
+                                    <div class="car-body">
+                                        <span class="car-window"></span>
+                                        <span class="car-light"></span>
+                                    </div>
+
+                                    <span class="wheel wheel-left"></span>
+                                    <span class="wheel wheel-right"></span>
+                                </div>
+
+                            </div>
+
+                            <div class="floating-card floating-card-score">
+                                <span>Scor astăzi</span>
+                                <strong id="todayScore">0 XP</strong>
+                            </div>
+
+                            <div class="floating-card floating-card-level">
+                                <span>Nivel</span>
+                                <strong id="homeLevel">1</strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="section-heading">
+
+                        <div>
+                            <span class="section-kicker">Progresul tău</span>
+                            <h3>Continuă de unde ai rămas</h3>
+                        </div>
+
+                        <button
+                            class="text-button"
+                            type="button"
+                            data-page="statisticsPage"
+                        >
+                            Vezi statistici
+                            <span>→</span>
+                        </button>
+
+                    </div>
+
+
+                    <div class="dashboard-grid">
+
+                        <article class="progress-card main-progress-card">
+
+                            <div class="card-top">
+
+                                <div class="card-icon gradient-icon">
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M5 19V8l7-4 7 4v11M8 19v-6h8v6"/>
+                                    </svg>
+                                </div>
+
+                                <span class="status-pill">
+                                    În desfășurare
+                                </span>
+
+                            </div>
+
+                            <div class="card-content">
+                                <p>Capitol recomandat</p>
+                                <h4>Prioritatea de trecere</h4>
+
+                                <span class="card-description">
+                                    Învață regulile esențiale pentru
+                                    intersecții și situații de prioritate.
+                                </span>
+                            </div>
+
+                            <div class="card-progress-information">
+                                <span>Progres</span>
+                                <strong id="recommendedProgressText">0%</strong>
+                            </div>
+
+                            <div class="progress-bar large-progress-bar">
+                                <span id="recommendedProgressBar"></span>
+                            </div>
+
+                            <button
+                                class="card-action-button"
+                                type="button"
+                                data-start-category="priority"
+                            >
+                                Continuă capitolul
+                                <span>→</span>
+                            </button>
+
+                        </article>
+
+
+                        <article class="daily-goal-card">
+
+                            <div class="card-top">
+
+                                <div class="card-icon orange-icon">
+                                    <span>🔥</span>
+                                </div>
+
+                                <button
+                                    class="small-icon-button"
+                                    type="button"
+                                    data-page="settingsPage"
+                                    aria-label="Setează obiectivul zilnic"
+                                >
+                                    ⋯
+                                </button>
+
+                            </div>
+
+                            <p>Obiectiv zilnic</p>
+
+                            <h4>
+                                <span id="dailyCompleted">0</span>
+                                /
+                                <span id="dailyGoal">10</span>
+                                întrebări
+                            </h4>
+
+                            <div class="goal-circle">
+                                <svg viewBox="0 0 120 120">
+                                    <circle
+                                        class="goal-circle-background"
+                                        cx="60"
+                                        cy="60"
+                                        r="50"
+                                    />
+
+                                    <circle
+                                        id="dailyGoalCircle"
+                                        class="goal-circle-progress"
+                                        cx="60"
+                                        cy="60"
+                                        r="50"
+                                    />
+                                </svg>
+
+                                <div class="goal-circle-content">
+                                    <strong id="dailyGoalPercent">0%</strong>
+                                    <span>completat</span>
+                                </div>
+                            </div>
+
+                            <span id="dailyGoalMessage" class="goal-message">
+                                Începe antrenamentul de astăzi.
+                            </span>
+
+                        </article>
+
+
+                        <article class="streak-card">
+
+                            <div class="streak-card-header">
+                                <div>
+                                    <p>Serie de învățare</p>
+
+                                    <h4>
+                                        <span id="streakDays">0</span>
+                                        zile
+                                    </h4>
+                                </div>
+
+                                <span class="streak-flame">🔥</span>
+                            </div>
+
+
+                            <div class="week-grid">
+
+                                <div class="week-day">
+                                    <span>L</span>
+                                    <strong data-week-day="1">✓</strong>
+                                </div>
+
+                                <div class="week-day">
+                                    <span>Ma</span>
+                                    <strong data-week-day="2">✓</strong>
+                                </div>
+
+                                <div class="week-day">
+                                    <span>Mi</span>
+                                    <strong data-week-day="3">✓</strong>
+                                </div>
+
+                                <div class="week-day">
+                                    <span>J</span>
+                                    <strong data-week-day="4">✓</strong>
+                                </div>
+
+                                <div class="week-day">
+                                    <span>V</span>
+                                    <strong data-week-day="5">✓</strong>
+                                </div>
+
+                                <div class="week-day">
+                                    <span>S</span>
+                                    <strong data-week-day="6">✓</strong>
+                                </div>
+
+                                <div class="week-day">
+                                    <span>D</span>
+                                    <strong data-week-day="0">✓</strong>
+                                </div>
+
+                            </div>
+
+                            <span class="streak-message">
+                                Rezolvă cel puțin o întrebare pentru a
+                                păstra seria.
+                            </span>
+
+                        </article>
+
+                    </div>
+
+
+                    <div class="section-heading category-heading">
+
+                        <div>
+                            <span class="section-kicker">Antrenament rapid</span>
+                            <h3>Alege o categorie</h3>
+                        </div>
+
+                        <button
+                            class="text-button"
+                            type="button"
+                            data-page="practicePage"
+                        >
+                            Vezi toate
+                            <span>→</span>
+                        </button>
+
+                    </div>
+
+
+                    <div class="quick-category-grid">
+
+                        <button
+                            class="quick-category-card"
+                            type="button"
+                            data-start-category="signs"
+                        >
+                            <span class="quick-category-icon signs-icon">△</span>
+
+                            <span class="quick-category-content">
+                                <strong>Indicatoare</strong>
+                                <small>Semne și marcaje</small>
+                            </span>
+
+                            <span class="quick-category-arrow">›</span>
+                        </button>
+
+
+                        <button
+                            class="quick-category-card"
+                            type="button"
+                            data-start-category="priority"
+                        >
+                            <span class="quick-category-icon priority-icon">!</span>
+
+                            <span class="quick-category-content">
+                                <strong>Prioritate</strong>
+                                <small>Intersecții și reguli</small>
+                            </span>
+
+                            <span class="quick-category-arrow">›</span>
+                        </button>
+
+
+                        <button
+                            class="quick-category-card"
+                            type="button"
+                            data-start-category="speed"
+                        >
+                            <span class="quick-category-icon speed-icon">50</span>
+
+                            <span class="quick-category-content">
+                                <strong>Viteză</strong>
+                                <small>Limite și reducerea vitezei</small>
+                            </span>
+
+                            <span class="quick-category-arrow">›</span>
+                        </button>
+
+
+                        <button
+                            class="quick-category-card"
+                            type="button"
+                            data-start-category="mechanics"
+                        >
+                            <span class="quick-category-icon mechanics-icon">⚙</span>
+
+                            <span class="quick-category-content">
+                                <strong>Mecanică</strong>
+                                <small>Elementele automobilului</small>
+                            </span>
+
+                            <span class="quick-category-arrow">›</span>
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ========================= -->
+                <!-- PAGINA ÎNVAȚĂ -->
+                <!-- ========================= -->
+
+                <section
+                    id="learnPage"
+                    class="page"
+                    data-title="Învață"
+                    data-eyebrow="Biblioteca rutieră"
+                >
+
+                    <div class="page-introduction">
+
+                        <div>
+                            <span class="section-kicker">Biblioteca ta</span>
+                            <h2>Învață regulile pas cu pas</h2>
+
+                            <p>
+                                Capitole organizate pentru pregătirea
+                                examenului auto categoria B.
+                            </p>
+                        </div>
+
+                        <div class="page-introduction-stat">
+                            <span>Progres general</span>
+                            <strong id="learnGeneralProgress">0%</strong>
+                        </div>
+
+                    </div>
+
+
+                    <div class="search-box">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="11" cy="11" r="7"/>
+                            <path d="m20 20-4-4"/>
+                        </svg>
+
+                        <input
+                            id="chapterSearchInput"
+                            type="search"
+                            placeholder="Caută un capitol..."
+                            autocomplete="off"
+                        >
+                    </div>
+
+
+                    <div id="chapterGrid" class="chapter-grid">
+
+                        <article
+                            class="chapter-card"
+                            data-search="indicatoare semne marcaje circulație"
+                        >
+                            <div class="chapter-number">01</div>
+
+                            <div class="chapter-icon signs-chapter-icon">△</div>
+
+                            <div class="chapter-content">
+                                <span class="chapter-label">Capitol</span>
+                                <h3>Indicatoare și marcaje</h3>
+
+                                <p>
+                                    Indicatoare de avertizare, prioritate,
+                                    interzicere, obligare și orientare.
+                                </p>
+
+                                <div class="chapter-meta">
+                                    <span>8 lecții</span>
+                                    <span>40 întrebări</span>
+                                </div>
+                            </div>
+
+                            <div class="chapter-progress">
+                                <div>
+                                    <span>Progres</span>
+                                    <strong data-chapter-progress="signs">0%</strong>
+                                </div>
+
+                                <div class="progress-bar">
+                                    <span data-chapter-bar="signs"></span>
+                                </div>
+                            </div>
+
+                            <button
+                                class="chapter-button"
+                                type="button"
+                                data-open-lesson="signs"
+                            >
+                                Deschide capitolul
+                            </button>
+                        </article>
+
+
+                        <article
+                            class="chapter-card"
+                            data-search="prioritate intersecții cedează trecerea"
+                        >
+                            <div class="chapter-number">02</div>
+
+                            <div class="chapter-icon priority-chapter-icon">!</div>
+
+                            <div class="chapter-content">
+                                <span class="chapter-label">Capitol</span>
+                                <h3>Prioritatea de trecere</h3>
+
+                                <p>
+                                    Reguli de prioritate, intersecții,
+                                    vehicule prioritare și situații speciale.
+                                </p>
+
+                                <div class="chapter-meta">
+                                    <span>7 lecții</span>
+                                    <span>35 întrebări</span>
+                                </div>
+                            </div>
+
+                            <div class="chapter-progress">
+                                <div>
+                                    <span>Progres</span>
+                                    <strong data-chapter-progress="priority">0%</strong>
+                                </div>
+
+                                <div class="progress-bar">
+                                    <span data-chapter-bar="priority"></span>
+                                </div>
+                            </div>
+
+                            <button
+                                class="chapter-button"
+                                type="button"
+                                data-open-lesson="priority"
+                            >
+                                Deschide capitolul
+                            </button>
+                        </article>
+
+
+                        <article
+                            class="chapter-card"
+                            data-search="viteză limite reducere adaptare"
+                        >
+                            <div class="chapter-number">03</div>
+
+                            <div class="chapter-icon speed-chapter-icon">50</div>
+
+                            <div class="chapter-content">
+                                <span class="chapter-label">Capitol</span>
+                                <h3>Viteza de deplasare</h3>
+
+                                <p>
+                                    Limite de viteză, adaptarea vitezei și
+                                    condițiile în care trebuie redusă.
+                                </p>
+
+                                <div class="chapter-meta">
+                                    <span>6 lecții</span>
+                                    <span>30 întrebări</span>
+                                </div>
+                            </div>
+
+                            <div class="chapter-progress">
+                                <div>
+                                    <span>Progres</span>
+                                    <strong data-chapter-progress="speed">0%</strong>
+                                </div>
+
+                                <div class="progress-bar">
+                                    <span data-chapter-bar="speed"></span>
+                                </div>
+                            </div>
+
+                            <button
+                                class="chapter-button"
+                                type="button"
+                                data-open-lesson="speed"
+                            >
+                                Deschide capitolul
+                            </button>
+                        </article>
+
+
+                        <article
+                            class="chapter-card"
+                            data-search="depășire oprire staționare întoarcere"
+                        >
+                            <div class="chapter-number">04</div>
+
+                            <div class="chapter-icon maneuvers-chapter-icon">↗</div>
+
+                            <div class="chapter-content">
+                                <span class="chapter-label">Capitol</span>
+                                <h3>Manevre în trafic</h3>
+
+                                <p>
+                                    Depășirea, oprirea, staționarea,
+                                    întoarcerea și mersul înapoi.
+                                </p>
+
+                                <div class="chapter-meta">
+                                    <span>9 lecții</span>
+                                    <span>45 întrebări</span>
+                                </div>
+                            </div>
+
+                            <div class="chapter-progress">
+                                <div>
+                                    <span>Progres</span>
+                                    <strong data-chapter-progress="maneuvers">0%</strong>
+                                </div>
+
+                                <div class="progress-bar">
+                                    <span data-chapter-bar="maneuvers"></span>
+                                </div>
+                            </div>
+
+                            <button
+                                class="chapter-button"
+                                type="button"
+                                data-open-lesson="maneuvers"
+                            >
+                                Deschide capitolul
+                            </button>
+                        </article>
+
+
+                        <article
+                            class="chapter-card"
+                            data-search="semafor polițist semnale luminoase"
+                        >
+                            <div class="chapter-number">05</div>
+
+                            <div class="chapter-icon traffic-chapter-icon">●</div>
+
+                            <div class="chapter-content">
+                                <span class="chapter-label">Capitol</span>
+                                <h3>Semnale și semafoare</h3>
+
+                                <p>
+                                    Semnalele polițistului, semafoarele și
+                                    semnalele participanților la trafic.
+                                </p>
+
+                                <div class="chapter-meta">
+                                    <span>6 lecții</span>
+                                    <span>30 întrebări</span>
+                                </div>
+                            </div>
+
+                            <div class="chapter-progress">
+                                <div>
+                                    <span>Progres</span>
+                                    <strong data-chapter-progress="signals">0%</strong>
+                                </div>
+
+                                <div class="progress-bar">
+                                    <span data-chapter-bar="signals"></span>
+                                </div>
+                            </div>
+
+                            <button
+                                class="chapter-button"
+                                type="button"
+                                data-open-lesson="signals"
+                            >
+                                Deschide capitolul
+                            </button>
+                        </article>
+
+
+                        <article
+                            class="chapter-card"
+                            data-search="contravenții infracțiuni puncte amendă permis"
+                        >
+                            <div class="chapter-number">06</div>
+
+                            <div class="chapter-icon penalties-chapter-icon">§</div>
+
+                            <div class="chapter-content">
+                                <span class="chapter-label">Capitol</span>
+                                <h3>Sancțiuni rutiere</h3>
+
+                                <p>
+                                    Contravenții, infracțiuni, puncte de
+                                    penalizare și suspendarea permisului.
+                                </p>
+
+                                <div class="chapter-meta">
+                                    <span>8 lecții</span>
+                                    <span>40 întrebări</span>
+                                </div>
+                            </div>
+
+                            <div class="chapter-progress">
+                                <div>
+                                    <span>Progres</span>
+                                    <strong data-chapter-progress="penalties">0%</strong>
+                                </div>
+
+                                <div class="progress-bar">
+                                    <span data-chapter-bar="penalties"></span>
+                                </div>
+                            </div>
+
+                            <button
+                                class="chapter-button"
+                                type="button"
+                                data-open-lesson="penalties"
+                            >
+                                Deschide capitolul
+                            </button>
+                        </article>
+
+
+                        <article
+                            class="chapter-card"
+                            data-search="mecanică automobil motor frâne anvelope"
+                        >
+                            <div class="chapter-number">07</div>
+
+                            <div class="chapter-icon mechanics-chapter-icon">⚙</div>
+
+                            <div class="chapter-content">
+                                <span class="chapter-label">Capitol</span>
+                                <h3>Mecanică auto</h3>
+
+                                <p>
+                                    Sistemul de frânare, direcția,
+                                    anvelopele, luminile și întreținerea.
+                                </p>
+
+                                <div class="chapter-meta">
+                                    <span>7 lecții</span>
+                                    <span>35 întrebări</span>
+                                </div>
+                            </div>
+
+                            <div class="chapter-progress">
+                                <div>
+                                    <span>Progres</span>
+                                    <strong data-chapter-progress="mechanics">0%</strong>
+                                </div>
+
+                                <div class="progress-bar">
+                                    <span data-chapter-bar="mechanics"></span>
+                                </div>
+                            </div>
+
+                            <button
+                                class="chapter-button"
+                                type="button"
+                                data-open-lesson="mechanics"
+                            >
+                                Deschide capitolul
+                            </button>
+                        </article>
+
+
+                        <article
+                            class="chapter-card"
+                            data-search="prim ajutor accident victime siguranță"
+                        >
+                            <div class="chapter-number">08</div>
+
+                            <div class="chapter-icon first-aid-chapter-icon">+</div>
+
+                            <div class="chapter-content">
+                                <span class="chapter-label">Capitol</span>
+                                <h3>Primul ajutor</h3>
+
+                                <p>
+                                    Măsuri de siguranță, alertarea
+                                    serviciilor și ajutorarea victimelor.
+                                </p>
+
+                                <div class="chapter-meta">
+                                    <span>5 lecții</span>
+                                    <span>25 întrebări</span>
+                                </div>
+                            </div>
+
+                            <div class="chapter-progress">
+                                <div>
+                                    <span>Progres</span>
+                                    <strong data-chapter-progress="firstAid">0%</strong>
+                                </div>
+
+                                <div class="progress-bar">
+                                    <span data-chapter-bar="firstAid"></span>
+                                </div>
+                            </div>
+
+                            <button
+                                class="chapter-button"
+                                type="button"
+                                data-open-lesson="firstAid"
+                            >
+                                Deschide capitolul
+                            </button>
+                        </article>
+
+                    </div>
+
+
+                    <div id="noChaptersMessage" class="empty-state hidden">
+                        <span>⌕</span>
+                        <h3>Nu am găsit acest capitol</h3>
+                        <p>Încearcă să folosești alte cuvinte.</p>
+                    </div>
+
+                </section>
+
+
+                <!-- ========================= -->
+                <!-- PAGINA ANTRENAMENT -->
+                <!-- ========================= -->
+
+                <section
+                    id="practicePage"
+                    class="page"
+                    data-title="Antrenament"
+                    data-eyebrow="Alege modul de joc"
+                >
+
+                    <div class="page-introduction">
+
+                        <div>
+                            <span class="section-kicker">Pregătire personalizată</span>
+                            <h2>Alege cum vrei să te antrenezi</h2>
+
+                            <p>
+                                Fiecare răspuns corect îți oferă XP și
+                                contribuie la progresul tău.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="game-mode-grid">
+
+                        <article class="game-mode-card featured-mode">
+
+                            <span class="mode-label">Recomandat</span>
+
+                            <div class="mode-icon">
+                                <span>⚡</span>
+                            </div>
+
+                            <h3>Antrenament rapid</h3>
+
+                            <p>
+                                10 întrebări alese aleatoriu din toate
+                                categoriile.
+                            </p>
+
+                            <ul class="mode-features">
+                                <li>10 întrebări</li>
+                                <li>Fără limită de timp</li>
+                                <li>Explicații după fiecare răspuns</li>
+                            </ul>
+
+                            <button
+                                class="primary-button full-width-button"
+                                type="button"
+                                data-start-mode="quick"
+                            >
+                                Începe antrenamentul
+                            </button>
+
+                        </article>
+
+
+                        <article class="game-mode-card">
+
+                            <div class="mode-icon">
+                                <span>🎯</span>
+                            </div>
+
+                            <h3>Greșelile mele</h3>
+
+                            <p>
+                                Repetă întrebările la care ai răspuns greșit.
+                            </p>
+
+                            <ul class="mode-features">
+                                <li>Întrebări salvate automat</li>
+                                <li>Progres concentrat</li>
+                                <li>Repetare inteligentă</li>
+                            </ul>
+
+                            <button
+                                class="secondary-button full-width-button"
+                                type="button"
+                                data-start-mode="mistakes"
+                            >
+                                Repetă greșelile
+                            </button>
+
+                        </article>
+
+
+                        <article class="game-mode-card">
+
+                            <div class="mode-icon">
+                                <span>⏱</span>
+                            </div>
+
+                            <h3>Contra cronometru</h3>
+
+                            <p>
+                                Răspunde rapid și obține un bonus de XP.
+                            </p>
+
+                            <ul class="mode-features">
+                                <li>15 întrebări</li>
+                                <li>15 secunde per întrebare</li>
+                                <li>Bonus pentru serie corectă</li>
+                            </ul>
+
+                            <button
+                                class="secondary-button full-width-button"
+                                type="button"
+                                data-start-mode="timeAttack"
+                            >
+                                Pornește cronometrul
+                            </button>
+
+                        </article>
+
+                    </div>
+
+
+                    <div class="section-heading">
+
+                        <div>
+                            <span class="section-kicker">Categorii</span>
+                            <h3>Antrenament pe capitole</h3>
+                        </div>
+
+                    </div>
+
+
+                    <div id="practiceCategoryGrid" class="practice-category-grid">
+
+                        <button
+                            class="practice-category-card"
+                            type="button"
+                            data-start-category="signs"
+                        >
+                            <span class="practice-category-icon">△</span>
+
+                            <span>
+                                <strong>Indicatoare și marcaje</strong>
+                                <small>40 întrebări disponibile</small>
+                            </span>
+
+                            <span class="practice-category-progress">
+                                <strong data-category-accuracy="signs">0%</strong>
+                                <small>acuratețe</small>
+                            </span>
+                        </button>
+
+
+                        <button
+                            class="practice-category-card"
+                            type="button"
+                            data-start-category="priority"
+                        >
+                            <span class="practice-category-icon">!</span>
+
+                            <span>
+                                <strong>Prioritatea de trecere</strong>
+                                <small>35 întrebări disponibile</small>
+                            </span>
+
+                            <span class="practice-category-progress">
+                                <strong data-category-accuracy="priority">0%</strong>
+                                <small>acuratețe</small>
+                            </span>
+                        </button>
+
+
+                        <button
+                            class="practice-category-card"
+                            type="button"
+                            data-start-category="speed"
+                        >
+                            <span class="practice-category-icon">50</span>
+
+                            <span>
+                                <strong>Viteza de deplasare</strong>
+                                <small>30 întrebări disponibile</small>
+                            </span>
+
+                            <span class="practice-category-progress">
+                                <strong data-category-accuracy="speed">0%</strong>
+                                <small>acuratețe</small>
+                            </span>
+                        </button>
+
+
+                        <button
+                            class="practice-category-card"
+                            type="button"
+                            data-start-category="maneuvers"
+                        >
+                            <span class="practice-category-icon">↗</span>
+
+                            <span>
+                                <strong>Manevre în trafic</strong>
+                                <small>45 întrebări disponibile</small>
+                            </span>
+
+                            <span class="practice-category-progress">
+                                <strong data-category-accuracy="maneuvers">0%</strong>
+                                <small>acuratețe</small>
+                            </span>
+                        </button>
+
+
+                        <button
+                            class="practice-category-card"
+                            type="button"
+                            data-start-category="signals"
+                        >
+                            <span class="practice-category-icon">●</span>
+
+                            <span>
+                                <strong>Semnale și semafoare</strong>
+                                <small>30 întrebări disponibile</small>
+                            </span>
+
+                            <span class="practice-category-progress">
+                                <strong data-category-accuracy="signals">0%</strong>
+                                <small>acuratețe</small>
+                            </span>
+                        </button>
+
+
+                        <button
+                            class="practice-category-card"
+                            type="button"
+                            data-start-category="penalties"
+                        >
+                            <span class="practice-category-icon">§</span>
+
+                            <span>
+                                <strong>Sancțiuni rutiere</strong>
+                                <small>40 întrebări disponibile</small>
+                            </span>
+
+                            <span class="practice-category-progress">
+                                <strong data-category-accuracy="penalties">0%</strong>
+                                <small>acuratețe</small>
+                            </span>
+                        </button>
+
+
+                        <button
+                            class="practice-category-card"
+                            type="button"
+                            data-start-category="mechanics"
+                        >
+                            <span class="practice-category-icon">⚙</span>
+
+                            <span>
+                                <strong>Mecanică auto</strong>
+                                <small>35 întrebări disponibile</small>
+                            </span>
+
+                            <span class="practice-category-progress">
+                                <strong data-category-accuracy="mechanics">0%</strong>
+                                <small>acuratețe</small>
+                            </span>
+                        </button>
+
+
+                        <button
+                            class="practice-category-card"
+                            type="button"
+                            data-start-category="firstAid"
+                        >
+                            <span class="practice-category-icon">+</span>
+
+                            <span>
+                                <strong>Primul ajutor</strong>
+                                <small>25 întrebări disponibile</small>
+                            </span>
+
+                            <span class="practice-category-progress">
+                                <strong data-category-accuracy="firstAid">0%</strong>
+                                <small>acuratețe</small>
+                            </span>
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ========================= -->
+                <!-- CONFIGURARE EXAMEN -->
+                <!-- ========================= -->
+
+                <section
+                    id="examSetupPage"
+                    class="page"
+                    data-title="Examen"
+                    data-eyebrow="Simulare categoria B"
+                >
+
+                    <div class="exam-setup-layout">
+
+                        <div class="exam-setup-information">
+
+                            <span class="section-kicker">Simulare completă</span>
+
+                            <h2>Ești pregătit pentru examen?</h2>
+
+                            <p>
+                                Simularea reproduce structura unui chestionar
+                                pentru categoria B și îți afișează rezultatul
+                                la final.
+                            </p>
+
+
+                            <div class="exam-rules">
+
+                                <div class="exam-rule">
+                                    <span>26</span>
+
+                                    <div>
+                                        <strong>Întrebări</strong>
+                                        <small>selectate aleatoriu</small>
+                                    </div>
+                                </div>
+
+
+                                <div class="exam-rule">
+                                    <span>30</span>
+
+                                    <div>
+                                        <strong>Minute</strong>
+                                        <small>timp total disponibil</small>
+                                    </div>
+                                </div>
+
+
+                                <div class="exam-rule">
+                                    <span>22</span>
+
+                                    <div>
+                                        <strong>Răspunsuri corecte</strong>
+                                        <small>necesare pentru promovare</small>
+                                    </div>
+                                </div>
+
+
+                                <div class="exam-rule">
+                                    <span>4</span>
+
+                                    <div>
+                                        <strong>Greșeli maxime</strong>
+                                        <small>examenul se oprește la a cincea</small>
+                                    </div>
+                                </div>
+
+                            </div>
+
+
+                            <label class="exam-setting">
+
+                                <span>
+                                    <strong>Explicații la final</strong>
+                                    <small>
+                                        Vezi explicațiile după încheierea
+                                        simulării.
+                                    </small>
+                                </span>
+
+                                <input
+                                    id="examExplanationsToggle"
+                                    type="checkbox"
+                                    checked
+                                >
+
+                                <span class="toggle-switch"></span>
+
+                            </label>
+
+
+                            <label class="exam-setting">
+
+                                <span>
+                                    <strong>Sunete de avertizare</strong>
+                                    <small>
+                                        Primești o alertă în ultimele minute.
+                                    </small>
+                                </span>
+
+                                <input
+                                    id="examSoundsToggle"
+                                    type="checkbox"
+                                    checked
+                                >
+
+                                <span class="toggle-switch"></span>
+
+                            </label>
+
+
+                            <button
+                                id="startExamButton"
+                                class="primary-button exam-start-button"
+                                type="button"
+                            >
+                                Începe simularea
+                                <span>→</span>
+                            </button>
+
+
+                            <p class="exam-warning">
+                                Nu închide pagina în timpul simulării.
+                            </p>
+
+                        </div>
+
+
+                        <div class="exam-preview-card">
+
+                            <div class="exam-preview-top">
+
+                                <span class="exam-preview-label">
+                                    Examen categoria B
+                                </span>
+
+                                <span class="exam-preview-status">
+                                    Pregătit
+                                </span>
+
+                            </div>
+
+
+                            <div class="exam-preview-screen">
+
+                                <div class="preview-question-number">
+                                    Întrebarea 1 din 26
+                                </div>
+
+                                <div class="preview-question-lines">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </div>
+
+                                <div class="preview-answer">
+                                    <span>A</span>
+                                    <i></i>
+                                </div>
+
+                                <div class="preview-answer">
+                                    <span>B</span>
+                                    <i></i>
+                                </div>
+
+                                <div class="preview-answer">
+                                    <span>C</span>
+                                    <i></i>
+                                </div>
+
+                            </div>
+
+
+                            <div class="exam-preview-bottom">
+
+                                <div>
+                                    <small>Timp</small>
+                                    <strong>30:00</strong>
+                                </div>
+
+                                <div>
+                                    <small>Corecte</small>
+                                    <strong>0</strong>
+                                </div>
+
+                                <div>
+                                    <small>Greșite</small>
+                                    <strong>0</strong>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ========================= -->
+                <!-- ECRAN JOC / ÎNTREBĂRI -->
+                <!-- ========================= -->
+
+                <section
+                    id="quizPage"
+                    class="page quiz-page"
+                    data-title="Chestionar"
+                    data-eyebrow="Răspunde cu atenție"
+                >
+
+                    <div class="quiz-topbar">
+
+                        <button
+                            id="quitQuizButton"
+                            class="quiz-exit-button"
+                            type="button"
+                        >
+                            <span>×</span>
+                            Ieși
+                        </button>
+
+
+                        <div class="quiz-progress-wrapper">
+
+                            <div class="quiz-progress-information">
+                                <span>
+                                    Întrebarea
+                                    <strong id="currentQuestionNumber">1</strong>
+                                    din
+                                    <strong id="totalQuestionNumber">10</strong>
+                                </span>
+
+                                <span id="quizCategoryName">
+                                    Antrenament rapid
+                                </span>
+                            </div>
+
+                            <div class="quiz-progress-bar">
+                                <span id="quizProgressBar"></span>
+                            </div>
+
+                        </div>
+
+
+                        <div id="quizTimer" class="quiz-timer">
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="9"/>
+                                <path d="M12 7v5l3 2"/>
+                            </svg>
+
+                            <strong id="timerText">30:00</strong>
+                        </div>
+
+                    </div>
+
+
+                    <div class="quiz-layout">
+
+                        <article class="question-card">
+
+                            <div class="question-card-header">
+
+                                <span
+                                    id="questionDifficulty"
+                                    class="difficulty-badge"
+                                >
+                                    Mediu
+                                </span>
+
+                                <span
+                                    id="multipleAnswersBadge"
+                                    class="multiple-answers-badge"
+                                >
+                                    Pot exista mai multe răspunsuri corecte
+                                </span>
+
+                            </div>
+
+
+                            <div
+                                id="questionImageWrapper"
+                                class="question-image-wrapper hidden"
+                            >
+                                <img
+                                    id="questionImage"
+                                    src=""
+                                    alt="Imagine asociată întrebării"
+                                >
+                            </div>
+
+
+                            <h2 id="questionText">
+                                Întrebarea va apărea aici.
+                            </h2>
+
+
+                            <div
+                                id="answersContainer"
+                                class="answers-container"
+                            ></div>
+
+
+                            <div
+                                id="answerFeedback"
+                                class="answer-feedback hidden"
+                                aria-live="polite"
+                            >
+                                <div class="feedback-icon"></div>
+
+                                <div>
+                                    <strong id="feedbackTitle"></strong>
+                                    <p id="feedbackText"></p>
+                                </div>
+                            </div>
+
+
+                            <div class="question-actions">
+
+                                <button
+                                    id="reportQuestionButton"
+                                    class="text-button report-button"
+                                    type="button"
+                                >
+                                    Raportează întrebarea
+                                </button>
+
+                                <button
+                                    id="confirmAnswerButton"
+                                    class="primary-button"
+                                    type="button"
+                                    disabled
+                                >
+                                    Verifică răspunsul
+                                </button>
+
+                                <button
+                                    id="nextQuestionButton"
+                                    class="primary-button hidden"
+                                    type="button"
+                                >
+                                    Următoarea întrebare
+                                    <span>→</span>
+                                </button>
+
+                            </div>
+
+                        </article>
+
+
+                        <aside class="quiz-status-panel">
+
+                            <div class="quiz-score-card">
+
+                                <span>Scor curent</span>
+
+                                <strong id="quizScore">0</strong>
+
+                                <small>puncte</small>
+
+                            </div>
+
+
+                            <div class="quiz-statistics-list">
+
+                                <div>
+                                    <span class="stat-dot correct-dot"></span>
+                                    <span>Corecte</span>
+                                    <strong id="quizCorrectCount">0</strong>
+                                </div>
+
+                                <div>
+                                    <span class="stat-dot wrong-dot"></span>
+                                    <span>Greșite</span>
+                                    <strong id="quizWrongCount">0</strong>
+                                </div>
+
+                                <div>
+                                    <span class="stat-dot streak-dot"></span>
+                                    <span>Serie</span>
+                                    <strong id="quizCurrentStreak">0</strong>
+                                </div>
+
+                            </div>
+
+
+                            <div class="quiz-lives-card">
+
+                                <span>Vieți</span>
+
+                                <div id="quizLives" class="lives-container">
+                                    <span>♥</span>
+                                    <span>♥</span>
+                                    <span>♥</span>
+                                </div>
+
+                            </div>
+
+
+                            <div class="quiz-help-card">
+
+                                <span class="quiz-help-icon">?</span>
+
+                                <div>
+                                    <strong>Sfat</strong>
+
+                                    <p>
+                                        Citește toate variantele înainte
+                                        să alegi răspunsul.
+                                    </p>
+                                </div>
+
+                            </div>
+
+                        </aside>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ========================= -->
+                <!-- REZULTAT -->
+                <!-- ========================= -->
+
+                <section
+                    id="resultPage"
+                    class="page"
+                    data-title="Rezultat"
+                    data-eyebrow="Sesiune finalizată"
+                >
+
+                    <div class="result-card">
+
+                        <div id="resultIcon" class="result-icon">
+                            ✓
+                        </div>
+
+                        <span id="resultLabel" class="result-label">
+                            Antrenament finalizat
+                        </span>
+
+                        <h2 id="resultTitle">
+                            Foarte bine!
+                        </h2>
+
+                        <p id="resultMessage">
+                            Ai terminat sesiunea de antrenament.
+                        </p>
+
+
+                        <div class="result-score-circle">
+
+                            <svg viewBox="0 0 160 160">
+                                <circle
+                                    class="result-circle-background"
+                                    cx="80"
+                                    cy="80"
+                                    r="68"
+                                />
+
+                                <circle
+                                    id="resultCircleProgress"
+                                    class="result-circle-progress"
+                                    cx="80"
+                                    cy="80"
+                                    r="68"
+                                />
+                            </svg>
+
+                            <div class="result-score-content">
+                                <strong id="resultPercentage">0%</strong>
+                                <span>Acuratețe</span>
+                            </div>
+
+                        </div>
+
+
+                        <div class="result-stat-grid">
+
+                            <div class="result-stat correct-result-stat">
+                                <span>Corecte</span>
+                                <strong id="resultCorrect">0</strong>
+                            </div>
+
+                            <div class="result-stat wrong-result-stat">
+                                <span>Greșite</span>
+                                <strong id="resultWrong">0</strong>
+                            </div>
+
+                            <div class="result-stat">
+                                <span>XP câștigat</span>
+                                <strong id="resultXp">+0</strong>
+                            </div>
+
+                            <div class="result-stat">
+                                <span>Cea mai bună serie</span>
+                                <strong id="resultBestStreak">0</strong>
+                            </div>
+
+                        </div>
+
+
+                        <div class="result-actions">
+
+                            <button
+                                id="retryQuizButton"
+                                class="primary-button"
+                                type="button"
+                            >
+                                Încearcă din nou
+                            </button>
+
+                            <button
+                                class="secondary-button"
+                                type="button"
+                                data-page="homePage"
+                            >
+                                Înapoi acasă
+                            </button>
+
+                            <button
+                                id="reviewAnswersButton"
+                                class="text-button"
+                                type="button"
+                            >
+                                Verifică răspunsurile
+                                <span>→</span>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ========================= -->
+                <!-- MISIUNI -->
+                <!-- ========================= -->
+
+                <section
+                    id="missionsPage"
+                    class="page"
+                    data-title="Misiuni"
+                    data-eyebrow="Câștigă XP și insigne"
+                >
+
+                    <div class="page-introduction">
+
+                        <div>
+                            <span class="section-kicker">Provocări</span>
+                            <h2>Misiunile tale</h2>
+
+                            <p>
+                                Completează provocările pentru a câștiga
+                                XP și a avansa în nivel.
+                            </p>
+                        </div>
+
+                        <div class="mission-xp-card">
+                            <span>XP disponibil astăzi</span>
+                            <strong>+350 XP</strong>
+                        </div>
+
+                    </div>
+
+
+                    <div class="mission-tabs">
+
+                        <button
+                            class="mission-tab active"
+                            type="button"
+                            data-mission-tab="daily"
+                        >
+                            Zilnice
+                        </button>
+
+                        <button
+                            class="mission-tab"
+                            type="button"
+                            data-mission-tab="weekly"
+                        >
+                            Săptămânale
+                        </button>
+
+                        <button
+                            class="mission-tab"
+                            type="button"
+                            data-mission-tab="achievements"
+                        >
+                            Realizări
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        id="dailyMissions"
+                        class="mission-list active-mission-list"
+                    >
+
+                        <article
+                            class="mission-card"
+                            data-mission-id="dailyQuestions"
+                        >
+                            <div class="mission-icon">✓</div>
+
+                            <div class="mission-information">
+                                <span>Misiune zilnică</span>
+                                <h3>Rezolvă 10 întrebări</h3>
+                                <p>
+                                    Completează o sesiune de antrenament.
+                                </p>
+
+                                <div class="mission-progress-row">
+                                    <div class="progress-bar">
+                                        <span
+                                            data-mission-bar="dailyQuestions"
+                                        ></span>
+                                    </div>
+
+                                    <strong
+                                        data-mission-progress="dailyQuestions"
+                                    >
+                                        0 / 10
+                                    </strong>
+                                </div>
+                            </div>
+
+                            <div class="mission-reward">
+                                <span>Recompensă</span>
+                                <strong>+100 XP</strong>
+
+                                <button
+                                    class="mission-claim-button"
+                                    type="button"
+                                    data-claim-mission="dailyQuestions"
+                                    disabled
+                                >
+                                    Revendică
+                                </button>
+                            </div>
+                        </article>
+
+
+                        <article
+                            class="mission-card"
+                            data-mission-id="correctStreak"
+                        >
+                            <div class="mission-icon">🔥</div>
+
+                            <div class="mission-information">
+                                <span>Misiune zilnică</span>
+                                <h3>Obține o serie de 5 răspunsuri</h3>
+                                <p>
+                                    Răspunde corect de cinci ori consecutiv.
+                                </p>
+
+                                <div class="mission-progress-row">
+                                    <div class="progress-bar">
+                                        <span
+                                            data-mission-bar="correctStreak"
+                                        ></span>
+                                    </div>
+
+                                    <strong
+                                        data-mission-progress="correctStreak"
+                                    >
+                                        0 / 5
+                                    </strong>
+                                </div>
+                            </div>
+
+                            <div class="mission-reward">
+                                <span>Recompensă</span>
+                                <strong>+100 XP</strong>
+
+                                <button
+                                    class="mission-claim-button"
+                                    type="button"
+                                    data-claim-mission="correctStreak"
+                                    disabled
+                                >
+                                    Revendică
+                                </button>
+                            </div>
+                        </article>
+
+
+                        <article
+                            class="mission-card"
+                            data-mission-id="categoryPractice"
+                        >
+                            <div class="mission-icon">△</div>
+
+                            <div class="mission-information">
+                                <span>Misiune zilnică</span>
+                                <h3>Exersează două categorii</h3>
+                                <p>
+                                    Începe sesiuni din două capitole diferite.
+                                </p>
+
+                                <div class="mission-progress-row">
+                                    <div class="progress-bar">
+                                        <span
+                                            data-mission-bar="categoryPractice"
+                                        ></span>
+                                    </div>
+
+                                    <strong
+                                        data-mission-progress="categoryPractice"
+                                    >
+                                        0 / 2
+                                    </strong>
+                                </div>
+                            </div>
+
+                            <div class="mission-reward">
+                                <span>Recompensă</span>
+                                <strong>+150 XP</strong>
+
+                                <button
+                                    class="mission-claim-button"
+                                    type="button"
+                                    data-claim-mission="categoryPractice"
+                                    disabled
+                                >
+                                    Revendică
+                                </button>
+                            </div>
+                        </article>
+
+                    </div>
+
+
+                    <div id="weeklyMissions" class="mission-list">
+
+                        <article class="mission-card">
+                            <div class="mission-icon">📅</div>
+
+                            <div class="mission-information">
+                                <span>Misiune săptămânală</span>
+                                <h3>Învață în cinci zile diferite</h3>
+                                <p>
+                                    Păstrează un program constant de pregătire.
+                                </p>
+
+                                <div class="mission-progress-row">
+                                    <div class="progress-bar">
+                                        <span id="weeklyDaysBar"></span>
+                                    </div>
+
+                                    <strong id="weeklyDaysProgress">
+                                        0 / 5
+                                    </strong>
+                                </div>
+                            </div>
+
+                            <div class="mission-reward">
+                                <span>Recompensă</span>
+                                <strong>+500 XP</strong>
+
+                                <button
+                                    class="mission-claim-button"
+                                    type="button"
+                                    disabled
+                                >
+                                    Revendică
+                                </button>
+                            </div>
+                        </article>
+
+
+                        <article class="mission-card">
+                            <div class="mission-icon">🏁</div>
+
+                            <div class="mission-information">
+                                <span>Misiune săptămânală</span>
+                                <h3>Promovează trei simulări</h3>
+                                <p>
+                                    Obține minimum 22 de răspunsuri corecte.
+                                </p>
+
+                                <div class="mission-progress-row">
+                                    <div class="progress-bar">
+                                        <span id="weeklyExamsBar"></span>
+                                    </div>
+
+                                    <strong id="weeklyExamsProgress">
+                                        0 / 3
+                                    </strong>
+                                </div>
+                            </div>
+
+                            <div class="mission-reward">
+                                <span>Recompensă</span>
+                                <strong>+750 XP</strong>
+
+                                <button
+                                    class="mission-claim-button"
+                                    type="button"
+                                    disabled
+                                >
+                                    Revendică
+                                </button>
+                            </div>
+                        </article>
+
+                    </div>
+
+
+                    <div id="achievementsMissions" class="achievement-grid">
+
+                        <article class="achievement-card locked">
+                            <span class="achievement-icon">🚗</span>
+                            <strong>Primii kilometri</strong>
+                            <p>Rezolvă prima întrebare.</p>
+                            <small>Blocat</small>
+                        </article>
+
+                        <article class="achievement-card locked">
+                            <span class="achievement-icon">🎯</span>
+                            <strong>Fără greșeală</strong>
+                            <p>Obține 100% la un antrenament.</p>
+                            <small>Blocat</small>
+                        </article>
+
+                        <article class="achievement-card locked">
+                            <span class="achievement-icon">🔥</span>
+                            <strong>Serie de foc</strong>
+                            <p>Învață șapte zile consecutiv.</p>
+                            <small>Blocat</small>
+                        </article>
+
+                        <article class="achievement-card locked">
+                            <span class="achievement-icon">🏆</span>
+                            <strong>Pregătit de traseu</strong>
+                            <p>Promovează zece simulări.</p>
+                            <small>Blocat</small>
+                        </article>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ========================= -->
+                <!-- STATISTICI -->
+                <!-- ========================= -->
+
+                <section
+                    id="statisticsPage"
+                    class="page"
+                    data-title="Statistici"
+                    data-eyebrow="Analiza progresului"
+                >
+
+                    <div class="page-introduction">
+
+                        <div>
+                            <span class="section-kicker">Performanță</span>
+                            <h2>Progresul tău în detaliu</h2>
+
+                            <p>
+                                Urmărește rezultatele și descoperă capitolele
+                                la care mai trebuie să lucrezi.
+                            </p>
+                        </div>
+
+                        <select
+                            id="statisticsPeriod"
+                            class="custom-select"
+                            aria-label="Perioada statisticilor"
+                        >
+                            <option value="week">Ultimele 7 zile</option>
+                            <option value="month">Ultimele 30 de zile</option>
+                            <option value="all">Tot timpul</option>
+                        </select>
+
+                    </div>
+
+
+                    <div class="statistics-summary-grid">
+
+                        <article class="summary-stat-card">
+                            <span class="summary-stat-icon">✓</span>
+
+                            <div>
+                                <small>Acuratețe generală</small>
+                                <strong id="statisticsAccuracy">0%</strong>
+                                <span id="statisticsAccuracyChange">
+                                    Începe prima sesiune
+                                </span>
+                            </div>
+                        </article>
+
+
+                        <article class="summary-stat-card">
+                            <span class="summary-stat-icon">?</span>
+
+                            <div>
+                                <small>Întrebări rezolvate</small>
+                                <strong id="statisticsQuestions">0</strong>
+                                <span>Total răspunsuri oferite</span>
+                            </div>
+                        </article>
+
+
+                        <article class="summary-stat-card">
+                            <span class="summary-stat-icon">🏁</span>
+
+                            <div>
+                                <small>Examene promovate</small>
+                                <strong id="statisticsPassedExams">0</strong>
+                                <span id="statisticsExamRate">
+                                    Rată de promovare 0%
+                                </span>
+                            </div>
+                        </article>
+
+
+                        <article class="summary-stat-card">
+                            <span class="summary-stat-icon">⚡</span>
+
+                            <div>
+                                <small>XP total</small>
+                                <strong id="statisticsXp">0</strong>
+                                <span>Nivelul curent</span>
+                            </div>
+                        </article>
+
+                    </div>
+
+
+                    <div class="statistics-layout">
+
+                        <article class="statistics-panel">
+
+                            <div class="panel-heading">
+                                <div>
+                                    <span>Activitate</span>
+                                    <h3>Întrebări rezolvate</h3>
+                                </div>
+                            </div>
+
+                            <div id="activityChart" class="activity-chart">
+
+                                <div class="chart-column">
+                                    <span style="height: 10%"></span>
+                                    <small>L</small>
+                                </div>
+
+                                <div class="chart-column">
+                                    <span style="height: 10%"></span>
+                                    <small>Ma</small>
+                                </div>
+
+                                <div class="chart-column">
+                                    <span style="height: 10%"></span>
+                                    <small>Mi</small>
+                                </div>
+
+                                <div class="chart-column">
+                                    <span style="height: 10%"></span>
+                                    <small>J</small>
+                                </div>
+
+                                <div class="chart-column">
+                                    <span style="height: 10%"></span>
+                                    <small>V</small>
+                                </div>
+
+                                <div class="chart-column">
+                                    <span style="height: 10%"></span>
+                                    <small>S</small>
+                                </div>
+
+                                <div class="chart-column">
+                                    <span style="height: 10%"></span>
+                                    <small>D</small>
+                                </div>
+
+                            </div>
+
+                        </article>
+
+
+                        <article class="statistics-panel">
+
+                            <div class="panel-heading">
+                                <div>
+                                    <span>Distribuție</span>
+                                    <h3>Răspunsuri corecte</h3>
+                                </div>
+                            </div>
+
+                            <div class="accuracy-donut-wrapper">
+
+                                <div class="accuracy-donut">
+                                    <span id="accuracyDonutValue">0%</span>
+                                </div>
+
+                                <div class="accuracy-legend">
+
+                                    <div>
+                                        <span class="correct-legend"></span>
+                                        <small>Corecte</small>
+                                        <strong id="correctAnswersTotal">0</strong>
+                                    </div>
+
+                                    <div>
+                                        <span class="wrong-legend"></span>
+                                        <small>Greșite</small>
+                                        <strong id="wrongAnswersTotal">0</strong>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+
+                    <article class="statistics-panel category-statistics-panel">
+
+                        <div class="panel-heading">
+                            <div>
+                                <span>Capitole</span>
+                                <h3>Performanța pe categorii</h3>
+                            </div>
+                        </div>
+
+                        <div id="categoryStatisticsList" class="category-statistics-list">
+
+                            <div class="category-statistic-row" data-stat-category="signs">
+                                <span class="category-statistic-icon">△</span>
+                                <strong>Indicatoare și marcaje</strong>
+
+                                <div class="progress-bar">
+                                    <span></span>
+                                </div>
+
+                                <small>0 / 0</small>
+                                <b>0%</b>
+                            </div>
+
+                            <div class="category-statistic-row" data-stat-category="priority">
+                                <span class="category-statistic-icon">!</span>
+                                <strong>Prioritatea de trecere</strong>
+
+                                <div class="progress-bar">
+                                    <span></span>
+                                </div>
+
+                                <small>0 / 0</small>
+                                <b>0%</b>
+                            </div>
+
+                            <div class="category-statistic-row" data-stat-category="speed">
+                                <span class="category-statistic-icon">50</span>
+                                <strong>Viteza de deplasare</strong>
+
+                                <div class="progress-bar">
+                                    <span></span>
+                                </div>
+
+                                <small>0 / 0</small>
+                                <b>0%</b>
+                            </div>
+
+                            <div class="category-statistic-row" data-stat-category="maneuvers">
+                                <span class="category-statistic-icon">↗</span>
+                                <strong>Manevre în trafic</strong>
+
+                                <div class="progress-bar">
+                                    <span></span>
+                                </div>
+
+                                <small>0 / 0</small>
+                                <b>0%</b>
+                            </div>
+
+                            <div class="category-statistic-row" data-stat-category="signals">
+                                <span class="category-statistic-icon">●</span>
+                                <strong>Semnale și semafoare</strong>
+
+                                <div class="progress-bar">
+                                    <span></span>
+                                </div>
+
+                                <small>0 / 0</small>
+                                <b>0%</b>
+                            </div>
+
+                            <div class="category-statistic-row" data-stat-category="penalties">
+                                <span class="category-statistic-icon">§</span>
+                                <strong>Sancțiuni rutiere</strong>
+
+                                <div class="progress-bar">
+                                    <span></span>
+                                </div>
+
+                                <small>0 / 0</small>
+                                <b>0%</b>
+                            </div>
+
+                            <div class="category-statistic-row" data-stat-category="mechanics">
+                                <span class="category-statistic-icon">⚙</span>
+                                <strong>Mecanică auto</strong>
+
+                                <div class="progress-bar">
+                                    <span></span>
+                                </div>
+
+                                <small>0 / 0</small>
+                                <b>0%</b>
+                            </div>
+
+                            <div class="category-statistic-row" data-stat-category="firstAid">
+                                <span class="category-statistic-icon">+</span>
+                                <strong>Primul ajutor</strong>
+
+                                <div class="progress-bar">
+                                    <span></span>
+                                </div>
+
+                                <small>0 / 0</small>
+                                <b>0%</b>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </section>
+
+
+                <!-- ========================= -->
+                <!-- PROFIL -->
+                <!-- ========================= -->
+
+                <section
+                    id="profilePage"
+                    class="page"
+                    data-title="Profil"
+                    data-eyebrow="Contul tău"
+                >
+
+                    <div class="profile-header-card">
+
+                        <div class="profile-large-avatar">
+                            <span id="profileAvatar">O</span>
+
+                            <button
+                                id="changeAvatarButton"
+                                type="button"
+                                aria-label="Schimbă avatarul"
+                            >
+                                +
+                            </button>
+                        </div>
+
+                        <div class="profile-main-information">
+                            <span>Elev categoria B</span>
+                            <h2 id="profileName">Ovidiu</h2>
+                            <p id="profileJoinDate">
+                                Membru RoadMaster
+                            </p>
+                        </div>
+
+                        <div class="profile-level-card">
+                            <span>Nivel</span>
+                            <strong id="profileLevel">1</strong>
+                            <small id="profileLevelName">Începător</small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="profile-layout">
+
+                        <article class="profile-panel">
+
+                            <div class="panel-heading">
+                                <div>
+                                    <span>Informații personale</span>
+                                    <h3>Profil</h3>
+                                </div>
+
+                                <button
+                                    id="editProfileButton"
+                                    class="text-button"
+                                    type="button"
+                                >
+                                    Editează
+                                </button>
+                            </div>
+
+
+                            <form id="profileForm" class="profile-form">
+
+                                <label>
+                                    <span>Nume afișat</span>
+
+                                    <input
+                                        id="usernameInput"
+                                        type="text"
+                                        value="Ovidiu"
+                                        maxlength="20"
+                                        disabled
+                                    >
+                                </label>
+
+
+                                <label>
+                                    <span>Categoria permisului</span>
+
+                                    <select id="licenseCategoryInput" disabled>
+                                        <option value="B">Categoria B</option>
+                                    </select>
+                                </label>
+
+
+                                <label>
+                                    <span>Obiectiv zilnic</span>
+
+                                    <select id="profileDailyGoalInput" disabled>
+                                        <option value="5">5 întrebări</option>
+                                        <option value="10" selected>10 întrebări</option>
+                                        <option value="20">20 întrebări</option>
+                                        <option value="30">30 întrebări</option>
+                                    </select>
+                                </label>
+
+
+                                <button
+                                    id="saveProfileButton"
+                                    class="primary-button hidden"
+                                    type="submit"
+                                >
+                                    Salvează modificările
+                                </button>
+
+                            </form>
+
+                        </article>
+
+
+                        <article class="profile-panel">
+
+                            <div class="panel-heading">
+                                <div>
+                                    <span>Experiență</span>
+                                    <h3>Progres nivel</h3>
+                                </div>
+                            </div>
+
+                            <div class="profile-xp-information">
+                                <strong>
+                                    <span id="profileCurrentXp">0</span>
+                                    XP
+                                </strong>
+
+                                <span>
+                                    Următorul nivel la
+                                    <b id="profileNextLevelXp">500</b>
+                                    XP
+                                </span>
+                            </div>
+
+                            <div class="progress-bar profile-xp-bar">
+                                <span id="profileXpBar"></span>
+                            </div>
+
+                            <div class="profile-stat-grid">
+
+                                <div>
+                                    <span>Întrebări</span>
+                                    <strong id="profileQuestions">0</strong>
+                                </div>
+
+                                <div>
+                                    <span>Acuratețe</span>
+                                    <strong id="profileAccuracy">0%</strong>
+                                </div>
+
+                                <div>
+                                    <span>Cea mai bună serie</span>
+                                    <strong id="profileBestStreak">0</strong>
+                                </div>
+
+                                <div>
+                                    <span>Examene promovate</span>
+                                    <strong id="profilePassedExams">0</strong>
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+
+                    <article class="profile-panel">
+
+                        <div class="panel-heading">
+                            <div>
+                                <span>Colecție</span>
+                                <h3>Insigne</h3>
+                            </div>
+                        </div>
+
+                        <div id="profileBadgeGrid" class="profile-badge-grid">
+
+                            <div class="profile-badge locked">
+                                <span>🚗</span>
+                                <strong>Primii kilometri</strong>
+                            </div>
+
+                            <div class="profile-badge locked">
+                                <span>🎯</span>
+                                <strong>Fără greșeală</strong>
+                            </div>
+
+                            <div class="profile-badge locked">
+                                <span>🔥</span>
+                                <strong>Serie de foc</strong>
+                            </div>
+
+                            <div class="profile-badge locked">
+                                <span>🏆</span>
+                                <strong>Pregătit de traseu</strong>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </section>
+
+
+                <!-- ========================= -->
+                <!-- SETĂRI -->
+                <!-- ========================= -->
+
+                <section
+                    id="settingsPage"
+                    class="page"
+                    data-title="Setări"
+                    data-eyebrow="Personalizează aplicația"
+                >
+
+                    <div class="page-introduction">
+
+                        <div>
+                            <span class="section-kicker">Preferințe</span>
+                            <h2>Setările RoadMaster</h2>
+
+                            <p>
+                                Modificările sunt salvate automat în browser.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="settings-layout">
+
+                        <article class="settings-panel">
+
+                            <div class="settings-panel-heading">
+                                <span>Aspect</span>
+                                <h3>Interfață</h3>
+                            </div>
+
+
+                            <label class="settings-row">
+
+                                <span>
+                                    <strong>Temă luminoasă</strong>
+                                    <small>
+                                        Schimbă aspectul general al aplicației.
+                                    </small>
+                                </span>
+
+                                <input
+                                    id="lightThemeToggle"
+                                    type="checkbox"
+                                >
+
+                                <span class="toggle-switch"></span>
+
+                            </label>
+
+
+                            <label class="settings-row">
+
+                                <span>
+                                    <strong>Animații</strong>
+                                    <small>
+                                        Activează efectele și tranzițiile.
+                                    </small>
+                                </span>
+
+                                <input
+                                    id="animationsToggle"
+                                    type="checkbox"
+                                    checked
+                                >
+
+                                <span class="toggle-switch"></span>
+
+                            </label>
+
+
+                            <label class="settings-row select-settings-row">
+
+                                <span>
+                                    <strong>Dimensiunea textului</strong>
+                                    <small>
+                                        Alege mărimea preferată.
+                                    </small>
+                                </span>
+
+                                <select id="fontSizeSelect" class="custom-select">
+                                    <option value="small">Mic</option>
+                                    <option value="normal" selected>Normal</option>
+                                    <option value="large">Mare</option>
+                                </select>
+
+                            </label>
+
+                        </article>
+
+
+                        <article class="settings-panel">
+
+                            <div class="settings-panel-heading">
+                                <span>Sunet</span>
+                                <h3>Audio și notificări</h3>
+                            </div>
+
+
+                            <label class="settings-row">
+
+                                <span>
+                                    <strong>Efecte sonore</strong>
+                                    <small>
+                                        Sunete pentru răspunsuri și recompense.
+                                    </small>
+                                </span>
+
+                                <input
+                                    id="soundEffectsToggle"
+                                    type="checkbox"
+                                    checked
+                                >
+
+                                <span class="toggle-switch"></span>
+
+                            </label>
+
+
+                            <label class="settings-row">
+
+                                <span>
+                                    <strong>Vibrații</strong>
+                                    <small>
+                                        Feedback tactil pe dispozitivele
+                                        compatibile.
+                                    </small>
+                                </span>
+
+                                <input
+                                    id="vibrationToggle"
+                                    type="checkbox"
+                                    checked
+                                >
+
+                                <span class="toggle-switch"></span>
+
+                            </label>
+
+                        </article>
+
+
+                        <article class="settings-panel">
+
+                            <div class="settings-panel-heading">
+                                <span>Învățare</span>
+                                <h3>Obiective</h3>
+                            </div>
+
+
+                            <label class="settings-row select-settings-row">
+
+                                <span>
+                                    <strong>Obiectiv zilnic</strong>
+                                    <small>
+                                        Numărul de întrebări propus zilnic.
+                                    </small>
+                                </span>
+
+                                <select id="dailyGoalSelect" class="custom-select">
+                                    <option value="5">5 întrebări</option>
+                                    <option value="10" selected>10 întrebări</option>
+                                    <option value="20">20 întrebări</option>
+                                    <option value="30">30 întrebări</option>
+                                </select>
+
+                            </label>
+
+
+                            <label class="settings-row">
+
+                                <span>
+                                    <strong>Explicații automate</strong>
+                                    <small>
+                                        Afișează explicația după răspuns.
+                                    </small>
+                                </span>
+
+                                <input
+                                    id="autoExplanationToggle"
+                                    type="checkbox"
+                                    checked
+                                >
+
+                                <span class="toggle-switch"></span>
+
+                            </label>
+
+
+                            <label class="settings-row">
+
+                                <span>
+                                    <strong>Amestecă răspunsurile</strong>
+                                    <small>
+                                        Schimbă ordinea variantelor.
+                                    </small>
+                                </span>
+
+                                <input
+                                    id="shuffleAnswersToggle"
+                                    type="checkbox"
+                                    checked
+                                >
+
+                                <span class="toggle-switch"></span>
+
+                            </label>
+
+                        </article>
+
+
+                        <article class="settings-panel danger-settings-panel">
+
+                            <div class="settings-panel-heading">
+                                <span>Date locale</span>
+                                <h3>Resetare</h3>
+                            </div>
+
+                            <div class="danger-setting-row">
+
+                                <span>
+                                    <strong>Resetează progresul</strong>
+
+                                    <small>
+                                        Șterge XP, statistici, misiuni și
+                                        rezultatele salvate.
+                                    </small>
+                                </span>
+
+                                <button
+                                    id="resetProgressButton"
+                                    class="danger-button"
+                                    type="button"
+                                >
+                                    Resetează progresul
+                                </button>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                </section>
+
+            </main>
+
+
+            <!-- Navigare mobil -->
+            <nav class="mobile-navigation" aria-label="Navigare mobilă">
+
+                <button
+                    class="mobile-navigation-item active"
+                    type="button"
+                    data-page="homePage"
+                >
+                    <svg viewBox="0 0 24 24">
+                        <path d="M3 10.8 12 3l9 7.8v9.7a.5.5 0 0 1-.5.5h-5.2v-6.2H8.7V21H3.5a.5.5 0 0 1-.5-.5z"/>
+                    </svg>
+
+                    <span>Acasă</span>
+                </button>
+
+
+                <button
+                    class="mobile-navigation-item"
+                    type="button"
+                    data-page="learnPage"
+                >
+                    <svg viewBox="0 0 24 24">
+                        <path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5zm0 0v17M8 6h8M8 10h8"/>
+                    </svg>
+
+                    <span>Învață</span>
+                </button>
+
+
+                <button
+                    class="mobile-navigation-item center-mobile-button"
+                    type="button"
+                    data-page="practicePage"
+                >
+                    <span class="center-mobile-icon">▶</span>
+                    <span>Joacă</span>
+                </button>
+
+
+                <button
+                    class="mobile-navigation-item"
+                    type="button"
+                    data-page="examSetupPage"
+                >
+                    <svg viewBox="0 0 24 24">
+                        <path d="M7 3h10v3h3v15H4V6h3zm2 8 2 2 4-5M8 17h8"/>
+                    </svg>
+
+                    <span>Examen</span>
+                </button>
+
+
+                <button
+                    class="mobile-navigation-item"
+                    type="button"
+                    data-page="profilePage"
+                >
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="8" r="4"/>
+                        <path d="M4 21a8 8 0 0 1 16 0"/>
+                    </svg>
+
+                    <span>Profil</span>
+                </button>
+
+            </nav>
+
+        </div>
+
+    </div>
+
+
+    <!-- Modal confirmare -->
+    <div
+        id="confirmationModal"
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="confirmationModalTitle"
+        aria-hidden="true"
+    >
+        <div class="modal-overlay" data-close-modal></div>
+
+        <div class="modal-content">
+
+            <button
+                class="modal-close-button"
+                type="button"
+                data-close-modal
+                aria-label="Închide fereastra"
+            >
+                ×
+            </button>
+
+            <div id="confirmationModalIcon" class="modal-icon">
+                !
+            </div>
+
+            <h2 id="confirmationModalTitle">
+                Ești sigur?
+            </h2>
+
+            <p id="confirmationModalMessage">
+                Acțiunea trebuie confirmată.
+            </p>
+
+            <div class="modal-actions">
+
+                <button
+                    id="cancelModalButton"
+                    class="secondary-button"
+                    type="button"
+                    data-close-modal
+                >
+                    Anulează
+                </button>
+
+                <button
+                    id="confirmModalButton"
+                    class="primary-button"
+                    type="button"
+                >
+                    Confirmă
+                </button>
+
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- Modal lecție -->
+    <div
+        id="lessonModal"
+        class="modal lesson-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="lessonModalTitle"
+        aria-hidden="true"
+    >
+        <div class="modal-overlay" data-close-lesson></div>
+
+        <div class="modal-content lesson-modal-content">
+
+            <button
+                class="modal-close-button"
+                type="button"
+                data-close-lesson
+                aria-label="Închide lecția"
+            >
+                ×
+            </button>
+
+            <div class="lesson-modal-header">
+
+                <span id="lessonModalIcon" class="lesson-modal-icon">△</span>
+
+                <div>
+                    <span id="lessonModalCategory">Capitol</span>
+                    <h2 id="lessonModalTitle">Titlul lecției</h2>
+                </div>
+
+            </div>
+
+
+            <div id="lessonModalBody" class="lesson-modal-body">
+
+                <p>
+                    Conținutul lecției va fi încărcat aici prin JavaScript.
+                </p>
+
+            </div>
+
+
+            <div class="lesson-modal-footer">
+
+                <button
+                    class="secondary-button"
+                    type="button"
+                    data-close-lesson
+                >
+                    Închide
+                </button>
+
+                <button
+                    id="startLessonQuizButton"
+                    class="primary-button"
+                    type="button"
+                >
+                    Exersează capitolul
+                    <span>→</span>
+                </button>
+
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- Modal raportare -->
+    <div
+        id="reportModal"
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="reportModalTitle"
+        aria-hidden="true"
+    >
+        <div class="modal-overlay" data-close-report></div>
+
+        <div class="modal-content">
+
+            <button
+                class="modal-close-button"
+                type="button"
+                data-close-report
+                aria-label="Închide fereastra"
+            >
+                ×
+            </button>
+
+            <div class="modal-icon">!</div>
+
+            <h2 id="reportModalTitle">
+                Raportează întrebarea
+            </h2>
+
+            <p>
+                Selectează motivul pentru care această întrebare trebuie
+                verificată.
+            </p>
+
+            <form id="reportForm" class="report-form">
+
+                <label class="report-option">
+                    <input
+                        type="radio"
+                        name="reportReason"
+                        value="wrongAnswer"
+                        required
+                    >
+                    <span>Răspunsul corect pare greșit</span>
+                </label>
+
+                <label class="report-option">
+                    <input
+                        type="radio"
+                        name="reportReason"
+                        value="unclear"
+                    >
+                    <span>Întrebarea nu este clară</span>
+                </label>
+
+                <label class="report-option">
+                    <input
+                        type="radio"
+                        name="reportReason"
+                        value="outdated"
+                    >
+                    <span>Informația pare neactualizată</span>
+                </label>
+
+                <label class="report-option">
+                    <input
+                        type="radio"
+                        name="reportReason"
+                        value="other"
+                    >
+                    <span>Alt motiv</span>
+                </label>
+
+                <textarea
+                    id="reportDetails"
+                    placeholder="Detalii suplimentare..."
+                    maxlength="300"
+                ></textarea>
+
+                <button class="primary-button full-width-button" type="submit">
+                    Trimite raportarea
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+
+
+    <!-- Șablon pentru răspuns -->
+    <template id="answerTemplate">
+
+        <button class="answer-option" type="button">
+
+            <span class="answer-letter"></span>
+
+            <span class="answer-text"></span>
+
+            <span class="answer-check">
+                <svg viewBox="0 0 24 24">
+                    <path d="m5 12 4 4L19 6"/>
+                </svg>
+            </span>
+
+        </button>
+
+    </template>
+
+
+    <!-- Șablon notificare -->
+    <template id="toastTemplate">
+
+        <div class="toast">
+
+            <span class="toast-icon"></span>
+
+            <div>
+                <strong class="toast-title"></strong>
+                <p class="toast-message"></p>
+            </div>
+
+            <button
+                class="toast-close"
+                type="button"
+                aria-label="Închide notificarea"
+            >
+                ×
+            </button>
+
+        </div>
+
+    </template>
+
+
+    <noscript>
+        <div class="noscript-message">
+            RoadMaster are nevoie de JavaScript pentru a funcționa.
+            Activează JavaScript în browser și reîncarcă pagina.
+        </div>
+    </noscript>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
